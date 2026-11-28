@@ -1,0 +1,40 @@
+<div class="chat-box">
+  <header class="chat-header">Image Chatbot</header>
+
+  <div class="chat-feed">
+    @for (msg of messages(); track msg.id) {
+      <div class="msg" [class.user]="msg.sender === 'user'">
+        @for (img of msg.images; track $index) {
+          <img [src]="img" alt="Attached image" class="msg-img" />
+        }
+        @if (msg.text) {
+          <p class="msg-text">{{ msg.text }}</p>
+        }
+      </div>
+    }
+  </div>
+
+  @if (stagedImages().length > 0) {
+    <div class="preview-strip">
+      @for (img of stagedImages(); track $index) {
+        <div class="preview-item">
+          <img [src]="img" alt="Preview" />
+          <button type="button" (click)="removeImage($index)">x</button>
+        </div>
+      }
+    </div>
+  }
+
+  <form class="chat-input" (ngSubmit)="send()">
+    <input #fileInput type="file" accept="image/*" multiple hidden (change)="onFileChange($event)" />
+    <button type="button" (click)="fileInput.click()">Image</button>
+    <input
+      type="text"
+      placeholder="Type a message..."
+      [ngModel]="inputText()"
+      (ngModelChange)="inputText.set($event)"
+      name="prompt"
+    />
+    <button type="submit">Send</button>
+  </form>
+</div>
